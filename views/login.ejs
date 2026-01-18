@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Acceso | Diagram-To-SpringBoot</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="resources/css/login.css">
+	<link rel="shortcut icon" href="resources/css/logoFICCT.jpg" type="image/x-icon">
+</head>
+<body class="auth-body">
+	<main class="auth-wrapper">
+		<section class="auth-card">
+			<div class="auth-card__media">
+				<img src="resources/picture/image_tecno1.png" alt="Circuitos futuristas" loading="lazy" />
+				<div class="auth-card__caption">Diseña sin límites</div>
+			</div>
+			<div class="auth-card__form">
+				<header class="form-header">
+					<span class="tag">Bienvenido de nuevo</span>
+					<h1>Ingresa a tu espacio</h1>
+					<p>Continúa modelando diagramas y generando código en segundos.</p>
+				</header>
+				<form action="auth" method="POST" class="form-fields">
+					<label class="input-group">
+						<span>Usuario</span>
+						<input type="text" name="user" placeholder="Ingresa tu usuario" autofocus required class="auth-input">
+					</label>
+					<label class="input-group">
+						<span>Contraseña</span>
+						<input type="password" name="pass" placeholder="Ingresa tu contraseña" required class="auth-input">
+					</label>
+					<button type="submit" class="btn btn--primary">Acceder</button>
+				</form>
+				<div class="form-footer">
+					<span>¿Aún no tienes cuenta?</span>
+					<a href="register" class="btn btn--ghost">Crear cuenta</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+	<% if (typeof alert != "undefined")  { %>
+		<script>
+		Swal.fire({
+			title:'<%= alertTitle %>',
+			text:'<%= alertMessage %>',
+			icon:'<%= alertIcon %>',
+			showConfirmButton: '<%= showConfirmButton %>',
+			timer: '<%= timer %>'
+		}).then(()=>{
+			window.location='/proyecto<%= ruta %>'
+		})
+		</script>
+	<% } %>
+</body>
+</html>

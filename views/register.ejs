@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="resources/css/registrar.css">
+    <link rel="shortcut icon" href="resources/css/logoFICCT.jpg" type="image/x-icon">
+    <title>Registrar | Diagram-To-SpringBoot</title>
+</head>
+<body class="register-body">
+
+    <main class="register-wrapper" role="main">
+        <section class="register-card" aria-labelledby="register-title">
+            <div class="register-card__media">
+                <div class="media-glow"></div>
+                <img src="resources/picture/image_tecno1.png" alt="Circuitos futuristas" loading="lazy" />
+                <p>Sincroniza perfiles para colaborar en diagramas UML y automatizar exportaciones Spring Boot & Flutter.</p>
+            </div>
+
+            <div class="register-card__form">
+                <header class="register-header">
+                    <span class="tag">Crear cuenta</span>
+                    <h1 id="register-title">Incorpora nuevos estrategas</h1>
+                    <p>Completa la información del usuario que podrá acceder al workspace y participar en la generación asistida por IA.</p>
+                </header>
+
+                <form action="/register" method="POST" class="form-fields">
+                    <label class="input-group" for="user">
+                        <span>Usuario</span>
+                        <input type="text" id="user" name="user" required tabindex="1" autofocus class="register-input" placeholder="Ej: jdiaz" />
+                    </label>
+
+                    <label class="input-group" for="name">
+                        <span>Nombre completo</span>
+                        <input type="text" id="name" name="name" required tabindex="2" class="register-input" placeholder="Ej: Jorge Díaz" />
+                    </label>
+
+                    <label class="input-group" for="rol">
+                        <span>Rol</span>
+                        <select id="rol" name="rol" class="register-select" tabindex="3">
+                            <option value="admin" selected>Admin</option>
+                        </select>
+                    </label>
+
+                    <label class="input-group" for="pass">
+                        <span>Contraseña</span>
+                        <input type="password" id="pass" name="pass" required tabindex="4" class="register-input" placeholder="Ingresa una contraseña segura" />
+                    </label>
+
+                    <div class="form-actions">
+                        <a href="login" class="btn btn--ghost">Cancelar</a>
+                        <button type="submit" class="btn btn--primary">Registrar usuario</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+
+    <% if (typeof alert != "undefined")  { %>
+        <script>
+            Swal.fire({
+                title:'<%= alertTitle %>',
+                text:'<%= alertMessage %>',
+                icon:'<%= alertIcon %>',
+                showConfirmButton: '<%= showConfirmButton %>',
+                timer: '<%= timer %>'
+            }).then(()=>{
+                window.location='/<%= ruta %>'
+            })
+        </script>
+    <% } %>
+
+</body>
+</html>

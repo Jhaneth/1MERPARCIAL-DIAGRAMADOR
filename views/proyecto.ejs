@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Proyectos | Diagram-To-SpringBoot</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/resources/css/proyecto.css">
+</head>
+
+<body class="projects-body">
+    <div class="projects-shell">
+        <nav class="projects-navbar">
+            <div class="navbar__brand">
+                <span class="navbar__badge">Workspace</span>
+                <h1>Diagram<span>→</span>SpringBoot</h1>
+            </div>
+            <div class="navbar__actions">
+                <a href="/createproyecto" class="btn btn--primary">
+                    <i class="fas fa-plus"></i>
+                    Nuevo
+                </a>
+                <button class="profile" onclick="showLogoutModal()">
+                    <img src="/resources/picture/user_profile.png" alt="Avatar" />
+                    <span><%= name %></span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+        </nav>
+
+        <main class="projects-main">
+            <header class="projects-header">
+                <div class="projects-header__text">
+                    <span class="tag">Tus espacios activos</span>
+                    <h2>Proyectos</h2>
+                    <p>Organiza tus diagramas y colabora con tu equipo en tiempo real.</p>
+                </div>
+            </header>
+
+            <section class="projects-grid">
+                <% if (proyect.length === 0) { %>
+                    <div class="empty-state">
+                        <h3>Aún no tienes proyectos</h3>
+                        <p>Crea un proyecto para comenzar a modelar tu arquitectura.</p>
+                        <a href="/createproyecto" class="btn btn--ghost">Crear mi primer proyecto</a>
+                    </div>
+                <% } %>
+
+                <% proyect.forEach(function(project, index) { %>
+                    <article class="project-card" data-index="<%= index %>">
+                        <header class="project-card__header">
+                            <span class="project-card__badge">ID-<%= project.id %></span>
+                            <button class="icon-button" onclick="shareProject('<%= project.id %>')" title="Compartir">
+                                <i class="fas fa-share-nodes"></i>
+                            </button>
+                        </header>
+                        <div class="project-card__body">
+                            <h3><%= project.name %></h3>
+                            <p>Diagrama UML sincronizado con exportación Spring Boot & Flutter.</p>
+                        </div>
+                        <footer class="project-card__footer">
+                            <button class="btn btn--primary" onclick="window.location.href='pizarra/<%= project.id %>'">
+                                <i class="fas fa-pen"></i>
+                                Abrir lienzo
+                            </button>
+                            <form action="/proyecto/eliminar/<%= project.id %>" method="POST">
+                                <button type="submit" class="btn btn--danger"
+                                    onclick="return confirm('¿Estás seguro de que quieres eliminar este proyecto?')">
+                                    <i class="fas fa-trash"></i>
+                                    Eliminar
+                                </button>
+                            </form>
+                        </footer>
+                    </article>
+                <% }); %>
+            </section>
+        </main>
+    </div>
+
+    <div id="shareModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Compartir Proyecto</h3>
+                <button class="close-modal" onclick="closeModal('shareModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <label>Link de invitación:</label>
+                <div class="input-group">
+                    <input type="text" id="shareLink" readonly>
+                    <button class="btn btn--primary" onclick="copyShareLink()">
+                        <i class="fas fa-copy"></i>
+                        Copiar
+                    </button>
+                </div>
+                <p class="info-text">
+                    <i class="fas fa-info-circle"></i>
+                    Cualquier persona con este enlace podrá unirse al proyecto en tiempo real.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="logoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>¿Cerrar sesión?</h3>
+                <button class="close-modal" onclick="closeModal('logoutModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>¿Estás seguro de que quieres cerrar sesión?</p>
+                <div class="modal-actions">
+                    <button class="btn btn--ghost" onclick="closeModal('logoutModal')">Cancelar</button>
+                    <a href="/logout" class="btn btn--primary">Cerrar Sesión</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input id="app_base_url" type="hidden" value="<%= appBaseUrl || '' %>">
+
+    <script>
+        const appBaseUrlInput = document.getElementById('app_base_url');
+        const appBaseUrl = appBaseUrlInput && appBaseUrlInput.value
+            ? appBaseUrlInput.value
+            : window.location.origin;
+
+        function buildProjectUrl(projectId) {
+            const normalizedBase = appBaseUrl.endsWith('/') ? appBaseUrl.slice(0, -1) : appBaseUrl;
+            return `${normalizedBase}/pizarra/${projectId}`;
+        }
+
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function showLogoutModal() {
+            showModal('logoutModal');
+        }
+
+        function shareProject(projectId) {
+            const shareUrl = buildProjectUrl(projectId);
+            document.getElementById('shareLink').value = shareUrl;
+            showModal('shareModal');
+        }
+
+        function copyPageUrlinvitacion(url) {
+            copyToClipboard(url);
+            showToast('URL de invitación copiada al portapapeles');
+        }
+
+        function copyShareLink() {
+            const shareLink = document.getElementById('shareLink').value;
+            copyToClipboard(shareLink);
+            showToast('Link de invitación copiado');
+            setTimeout(() => closeModal('shareModal'), 1000);
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).catch(() => {
+                const tempInput = document.createElement('input');
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <i class="fas fa-info-circle"></i>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, 3000);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal.active');
+                modals.forEach(modal => modal.classList.remove('active'));
+            }
+        });
+    </script>
+
+</body>
+
+</html>

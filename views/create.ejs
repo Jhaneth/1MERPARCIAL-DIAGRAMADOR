@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Crear nuevo proyecto">
+    <meta name="author" content="">
+
+    <title>Nuevo Proyecto · Diagram-To-SpringBoot</title>
+    <link rel="shortcut icon" href="resources/css/logoFICCT.jpg" type="image/x-icon">
+
+    <!-- Fuentes y estilos -->
+    <link href="resources/admin/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="resources/css/create_project.css">
+
+</head>
+
+<body class="create-body">
+
+    <div class="create-shell">
+        <header class="create-header">
+            <div class="create-header__text">
+                <span class="tag">Nuevo proyecto</span>
+                <h1>Orquesta diagramas inteligentes</h1>
+                <p>Define un identificador único para sincronizar tus modelos con el pipeline Spring Boot & Flutter.</p>
+            </div>
+            <a href="/proyecto" class="btn btn--ghost" role="button">
+                <i class="fas fa-arrow-left"></i>
+                Volver a proyectos
+            </a>
+        </header>
+
+        <main class="create-main" role="main">
+            <section class="create-card" aria-labelledby="create-title">
+                <div class="create-card__media">
+                    <div class="media-glow"></div>
+                    <img src="resources/picture/create_proyect.png" alt="Icono arquitectónico" loading="lazy" />
+                    <p>Traza entidades, relaciones y servicios en un lienzo colaborativo con exportaciones automáticas.</p>
+                </div>
+
+                <div class="create-card__form">
+                    <h2 id="create-title">Nuevo proyecto</h2>
+                    <form action="/store" method="POST" aria-describedby="project-help" class="form-fields">
+                        <label class="input-group" for="name">
+                            <span>Nombre del proyecto</span>
+                            <input id="name" name="name" type="text" required tabindex="1" autofocus
+                                placeholder="Ej: BibliotecaSistema" class="create-input" />
+                            <small id="project-help">Utiliza un nombre corto, memorable y sin espacios.</small>
+                        </label>
+
+                        <div class="form-actions">
+                            <a href="/proyecto" class="btn btn--ghost" role="button">Cancelar</a>
+                            <button type="submit" class="btn btn--primary">Guardar proyecto</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+   
+
+    <!-- Scripts al final para mejorar carga -->
+    <script src="resources/admin/vendor/jquery/jquery.min.js"></script>
+    <script src="resources/admin/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="resources/admin/vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="resources/admin/js/sb-admin-2.min.js"></script>
+    <script src="resources/admin/vendor/chart.js/Chart.min.js"></script>
+    <script src="resources/admin/js/demo/chart-area-demo.js"></script>
+
+    <!-- CDNs auxiliares -->
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+
+    <% if (typeof alert !=="undefined" ) { %>
+        <!-- Datos serializados como JSON en un script para evitar inyección directa en JS -->
+        <script id="swal-data" type="application/json"><%- JSON.stringify({
+                title: alertTitle || '',
+                text: alertMessage || '',
+                icon: alertIcon || 'info',
+                showConfirmButton: !!showConfirmButton,
+                timer: (typeof timer !== 'undefined' && !isNaN(Number(timer))) ? Number(timer) : 1500,
+                ruta: ruta || ''
+            }) %></script>
+
+        <script>
+            (function () {
+                try {
+                    const raw = document.getElementById('swal-data').textContent;
+                    const _swalData = JSON.parse(raw);
+                    Swal.fire(_swalData).then(() => { window.location = '/proyecto' + (_swalData.ruta || ''); });
+                } catch (e) {
+                    console.error('Error parsing swal data:', e);
+                }
+            })();
+        </script>
+        <% } %>
+
+</body>
+
+</html>

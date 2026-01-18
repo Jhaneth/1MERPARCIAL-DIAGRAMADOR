@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="resources/css/index.css">
+  	<link rel="shortcut icon" href="resources/css/logoFICCT.jpg" type="image/x-icon">
+    <title>Diagram-To-SpringBoot</title>
+  </head>
+  <body class="landing-body">
+    <div class="landing">
+      <header class="appbar">
+        <div class="appbar__shell">
+          <div class="branding">
+            <span class="branding__badge">v2.0</span>
+            <h1 class="branding__title">Diagram<span>→</span>SpringBoot</h1>
+          </div>
+          <nav class="session">
+            <% if (login) { %>
+              <a href="logout" class="btn btn--ghost">Cerrar sesión</a>
+            <% } else { %>
+              <a href="login" class="btn">Iniciar sesión</a>
+              <a href="register" class="btn btn--ghost">Crear cuenta</a>
+            <% } %>
+          </nav>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="hero">
+          <div class="hero__bg">
+            <img src="resources/picture/image_tecno1.png" alt="Circuitos futuristas" loading="lazy" />
+          </div>
+          <div class="shell hero__layout">
+            <div class="hero__text">
+              <span class="tag">Arquitectura asistida por IA</span>
+              <h2>Modela, genera y acelera tus entregables con un flujo <strong>full-stack</strong>.</h2>
+              <p>Diseña tu base de datos visualmente, exporta un backend Spring Boot robusto y obtén pantallas Flutter listas para conectar.</p>
+              <div class="hero__actions">
+                <a href="proyecto" class="btn">Ir a proyectos</a>
+                <a href="#capacidades" class="btn btn--ghost">Explorar capacidades</a>
+              </div>
+            </div>
+            <aside class="hero__panel">
+              <div class="panel">
+                <h3>Pipeline automatizado</h3>
+                <ul>
+                  <li><span>01</span> Modelador UML colaborativo</li>
+                  <li><span>02</span> Exportación Spring Boot</li>
+                  <li><span>03</span> UI Flutter responsive</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="capacidades" class="shell features">
+          <article class="feature-card">
+            <h3>Diseño visual de datos</h3>
+            <p>Organiza entidades, relaciones y reglas con precisión milimétrica en un lienzo colaborativo con rejilla inteligente.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Spring Boot listo para producción</h3>
+            <p>Genera repositorios, servicios y controladores en segundos respetando capas hexagonales y estándares de seguridad.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Flutter UI conectada</h3>
+            <p>Crea vistas Flutter conectadas a tu API con estados preconfigurados y arquitectura limpia.</p>
+          </article>
+        </section>
+
+        <section class="shell highlight">
+          <div class="highlight__text">
+            <h3>Visualiza antes de desplegar</h3>
+            <p>Previsualiza interacciones, contratos API y flujos críticos sin escribir código adicional.</p>
+          </div>
+          <figure class="highlight__media">
+            <img src="resources/picture/image.png" alt="Mockup de aplicación generada" loading="lazy" />
+          </figure>
+        </section>
+
+        <section class="shell cta">
+          <div class="cta__content">
+            <h3>Comienza a iterar experiencias inteligentes</h3>
+            <p>Regístrate o inicia sesión para sincronizar tu backlog y automatizar entregables con calidad enterprise.</p>
+          </div>
+          <div class="cta__actions">
+            <% if (login) { %>
+              <a href="proyecto" class="btn">Abrir proyectos</a>
+            <% } else { %>
+              <a href="login" class="btn">Iniciar sesión</a>
+              <a href="register" class="btn btn--ghost">Crear cuenta</a>
+            <% } %>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="shell footer__inner">
+          <span>&copy; 2025 Diagram-To-SpringBoot. Ingeniería de software acelerada.</span>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
